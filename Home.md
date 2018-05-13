@@ -1,0 +1,1 @@
+Welcome to the Wiki for the Persona Clix Website Engine written from scratch in PHP.
