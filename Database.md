@@ -6,7 +6,7 @@ Before calling the constructor, add a use statement to the top of the file.
 
 	use PersonaClix\Engine\Database;
 
-The constructor can take 6 parameters. A string for the hostname, a string for username, a string for password, a string for database name, an optional string for port number (defaults to 3306), and an optional string for driver (defaults to mysql). These will be used to form a connection to the database.
+The constructor can take 6 parameters. A string for hostname, a string for username, a string for password, a string for database name, an optional integer for port number (defaults to 3306), and an optional string for driver (defaults to mysql). These will be used to form a connection to the database.
 
 The specified driver will be checked if exists before use, and upon failure to that will log all available drivers.
 
