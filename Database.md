@@ -8,9 +8,13 @@ Before calling the constructor, add a use statement to the top of the file.
 
 	use PersonaClix\Engine\Database;
 
-Takes 4 parameters. The hostname, username, password, and database name. These will be used to form a connection to the database. Upon connection failure, a PDOException message will be logged using PHP's `error_log()` function.
+The constructor can take 6 parameters. A string for the hostname, a string for username, a string for password, a string for database name, an optional string for port number (defaults to 3306), and an optional string for driver (defaults to mysql). These will be used to form a connection to the database.
 
-	$database = new Database( $host, $user, $pass, $name );
+The specified driver will be checked if exists before use, and upon failure to that will log all available drivers.
+
+Upon connection failure, a PDOException message will be logged using PHP's `error_log()` function.
+
+	$database = new Database( $host, $user, $pass, $name, $port = 3306, $driver = "mysql" );
 
 ## select()
 
