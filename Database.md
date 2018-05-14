@@ -1,7 +1,5 @@
 Many applications require access to a database, so this class is here to make interacting with the database as easy and as hassle free as possible.
 
->  Please note that currently only the `MySQL` database type on the default port (3306) is supported.
-
 ## Constructor
 
 Before calling the constructor, add a use statement to the top of the file.
