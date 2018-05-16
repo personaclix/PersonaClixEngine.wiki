@@ -12,13 +12,38 @@ In your public `index.php` file, declare a use statement for the `Router` class 
 
 You can now declare your routes. To keep things organised, I would recommend creating a standalone file for your routes, but you can keep them all in this file if you want to.
 
-Register each route using a static function in the `Router` class called `register()`. It takes 3 parameters. The first parameter is the method of the request (GET or POST). The second parameter is the path for the route (/something). The third and final parameter is a callable action.
+Register each route using a static function in the `Router` class called `register()`. It takes 4 parameters. The first parameter is the method of the request (GET or POST). The second parameter is the path for the route (/something). The third parameter is a callable action, and the fourth and final parameter is an optional array with additional options for the route.
 
-Here is an example of a registered route...
+**Standard Registered Routes**
 
-	Router::register('GET', '/page', function() {
-		echo "Welcome.";
-	});
+These are routes with just the minimum information required to make them work.
+
+Here is an example of a standard registered route...
+
+	Router::register('GET', '/page',
+		function() {
+			echo "Welcome.";
+		}
+	);
+
+**Registered Routes with Additional Options**
+
+These are routes that have additional options specified, usually to be more restrictive in when the route comes into effect.
+
+Currently there is only one additional option available, and that is the **host** option. When specified, the route will only apply if the requested hostname matches the one registered with the route. This can be good if you wish to use the one application across multiple domains or subdomains.
+
+Here is an example of a registered route with a specified hostname.
+
+	Router::register('GET', '/',
+		function() {
+			echo "Welcome to example.com!";
+		},
+		[
+			'host' => 'www.example.com'
+		]
+	);
+
+
 
 ## Accessing Your Routes
 
