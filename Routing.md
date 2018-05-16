@@ -43,7 +43,21 @@ Here is an example of a registered route with a specified hostname.
 		]
 	);
 
+Should you wish to specify multiple hostnames, provide an array of strings instead.
 
+	Router::register('GET', '/',
+		function() {
+			echo "Welcome to example.com!";
+		},
+		[
+			'host' => [
+				'example.com',
+				'www.example.com',
+				'example.net',
+				'www.example.net'
+			]
+		]
+	);
 
 ## Accessing Your Routes
 
