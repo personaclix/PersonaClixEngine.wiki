@@ -12,7 +12,7 @@ Only the MySQL Database Driver is supported at this time.
 
 Upon connection failure, a PDOException message will be logged using PHP's `error_log()` function.
 
-	$database = new Database( $host, $user, $pass, $name, $port = 3306 );
+	$database = new Database( $host, $user, $pass, $name, $port );
 
 ## select()
 
