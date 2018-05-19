@@ -72,11 +72,11 @@ Naming your routes makes it possible to retrieve info about them later. Specify 
 		]
 	);
 
-Then from inside another route, create a hyperlink to the previous route, and use Router's static `getRoute()` method with the route's name to get the route path.
+Then from inside another route, create a hyperlink to the previous route, and use Router's static `getRouteURL()` method with the route's name to get a full URL to that route.
 
 	Router::register('GET', '/',
 		function() {
-			echo '<a href="' . Router::getRoute('about_page') . '">About Page</a>';
+			echo '<a href="' . Router::getRouteURL('about_page') . '">About Page</a>';
 		}
 	);
 
@@ -86,9 +86,9 @@ Go to the route you just created a hyperlink in, and you should now see a hyperl
 
 You may want to fetch all info about a route, in which case, this is for you.
 
-Use Router's static `getInfo()` method and pass in the name of the route you want info on.
+Use Router's static `getRouteInfo()` method and pass in the name of the route you want info on.
 
-	$about_page = Router::getInfo('about_page');
+	$about_page = Router::getRouteInfo('about_page');
 
 It will return an array.
 
