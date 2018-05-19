@@ -59,6 +59,39 @@ Should you wish to specify multiple hostnames, provide an array of strings inste
 		]
 	);
 
+**Named Routes**
+
+Naming your routes makes it possible to retrieve info about them later. Specify the "name" option with a name you wish.
+
+	Router::register('GET', '/about',
+		function() {
+			echo "All about our website!";
+		},
+		[
+			'name' => 'about_page'
+		]
+	);
+
+Then from inside another route, create a hyperlink to the previous route, and use Router's static `getRoute()` method with the route's name to get the route path.
+
+	Router::register('GET', '/',
+		function() {
+			echo '<a href="' . Router::getRoute('about_page') . '">About Page</a>';
+		}
+	);
+
+Go to the route you just created a hyperlink in, and you should now see a hyperlink to the other route, and clicking on it will take you to that route.
+
+**Route Info**
+
+You may want to fetch all info about a route, in which case, this is for you.
+
+Use Router's static `getInfo()` method and pass in the name of the route you want info on.
+
+	$about_page = Router::getInfo('about_page');
+
+It will return an array.
+
 ## Accessing Your Routes
 
 Inside your public `index.php` file, make sure you have required in the file containing your routes if you used a standalone file. This is not required if you just kept them in the `index.php` file.
