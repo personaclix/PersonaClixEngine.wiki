@@ -53,3 +53,16 @@ Takes 2 mandatory parameters and 1 optional parameter. The table name as a strin
 	$update = $database->update('list', $fields, $where);
 
 Function will return a boolean stating whether the query was successful or not.
+
+## delete()
+
+Delete all rows from a database table that match the specified WHERE clause. If no WHERE clause is specified, will truncate the table, which drops and re-creates it, making all auto-increments start at 1 again.
+
+Truncating the table is a much faster way of deleting all records/rows from a table than simply running the delete command.
+
+The function takes 2 parameters. A mandatory table name as a string, and an optional WHERE clause as an Associative Array of Field => Value pairs.
+
+	// Delete record with ID 1
+	$delete = $database->delete('list', ['id' => '1']);
+
+Returns a boolean stating whether the query executed successfully or not.
