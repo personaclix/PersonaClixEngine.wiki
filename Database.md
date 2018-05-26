@@ -33,3 +33,23 @@ Takes 2 parameters. A string for the table name, and an associative array with F
 	$insert = $database->insert('list', ['title' => $title, 'description' => $description, 'price' => $price]);
 
 Returns a boolean stating whether the query was successful or not.
+
+## update()
+
+Update a record in the database.
+
+Takes 2 mandatory parameters and 1 optional parameter. The table name as a string, the fields to update as an Associative Array, and an optional Associative Array to form a WHERE clause for limiting what gets updated.
+
+	$fields = [
+		'title' => 'New Title'
+		'description' => 'A changed description of the item.',
+		'price' => '1.00'
+	];
+	
+	$where = [
+		'id' => '1'
+	];
+	
+	$update = $database->update('list', $fields, $where);
+
+Function will return a boolean stating whether the query was successful or not.
