@@ -23,3 +23,13 @@ Takes 3 parameters. The first parameter is an array of fields to select, the sec
 	$results = $database->select( ['*'], 'some_table', ['column' => 'value', 'this' => 'that'] );
 
 Returns an associative array of all results found or simply an empty array if none.
+
+## insert()
+
+Insert a record into the database.
+
+Takes 2 parameters. A string for the table name, and an associative array with Field Name => Value pairs.
+
+	$insert = $database->insert('list', ['title' => $title, 'description' => $description, 'price' => $price]);
+
+Returns a boolean stating whether the query was successful or not.
