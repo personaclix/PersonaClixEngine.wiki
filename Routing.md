@@ -84,13 +84,17 @@ Go to the route you just created a hyperlink in, and you should now see a hyperl
 
 **Route Info**
 
-You may want to fetch all info about a route, in which case, this is for you.
-
 Use Router's static `getRouteInfo()` method and pass in the name of the route you want info on.
 
 	$about_page = Router::getRouteInfo('about_page');
 
-It will return an array.
+> Please note: The above will only work if you have specified a name as one of the route options.
+
+To get info on the current route, call the method without a parameter.
+
+	$current_page = Router::getRouteInfo();
+
+The method will return an array with all info related to the route.
 
 ## Accessing Your Routes
 
