@@ -28,9 +28,32 @@ Here is an example of a standard registered route...
 
 **Registered Routes with Additional Options**
 
-These are routes that have additional options specified, usually to be more restrictive in when the route comes into effect.
+These are routes that have additional options specified that can be retrieved later. The additional options are only Key => Value pairs, which means they are extremely flexible and handy.
 
-Currently there is only one additional option available, and that is the **host** option. When specified, the route will only apply if the requested hostname matches the one registered with the route. This can be good if you wish to use the one application across multiple domains or subdomains.
+For example, let's say you have a site design that appears on all pages/routes of the application. Only the content is controlled by the route's callable action. What if you wanted to access some information outsite of the callable action like for the title of the page to appear in the `<title></title>` area?
+
+You could set an option called **title** when registering the route...
+
+	Router::register('GET', '/example',
+		function() {
+			echo "This is an example.";
+		},
+		[
+			'title' => 'Example'
+		]
+	);
+
+Then to retrieve it later, you can access the Router's static `getRouteOption()` method.
+
+It takes 2 parameters. The first is a string with the name of the option you wish to retrieve the value for, and the second is an optional string for the name of the route you want to retrieve the option from.
+
+Here's an example of it's usage, which works if you followed the previous example.
+
+	<title><?php echo Router::getRouteOption('title'); ?></title>
+
+**Restricting Routes by Hostname**
+
+The **host** option will restrict the route to certain hostnames/domains. This is useful if you want to use the same installation of your application for multiple sites or to split it up into sub domains.
 
 Here is an example of a registered route with a specified hostname.
 
@@ -58,6 +81,7 @@ Should you wish to specify multiple hostnames, provide an array of strings inste
 			]
 		]
 	);
+
 
 **Named Routes**
 
