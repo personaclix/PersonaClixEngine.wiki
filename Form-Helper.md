@@ -44,6 +44,6 @@ After the form has been submitted, verify the token. Passing true to the csrf_to
 	$token = Form::csrf_token(true);
 	
 	// Check if token is set and that it matches the token provided with the form.
-	if( $token && $token == Form::post('csrf_token') ) {
+	if( $token && $token == Request::post('csrf_token') ) {
 		// Token verified. Proceed with form processing.
 	}
